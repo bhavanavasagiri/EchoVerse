@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    <title>Login | EchoVerse</title>
+    <meta name="description" content="Login to EchoVerse — your gateway to India's indie community. Access your profile, connect with creators, and manage your journey.">
+  
+    <!-- Open Graph (for Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:title" content="Login | EchoVerse">
+    <meta property="og:description" content="Login to EchoVerse — connect, collaborate, and let your talent echo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.echoverseindia.com/login.html">
+    <meta property="og:image" content="https://www.echoverseindia.com/EchoVerse_logo.png">
+  
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Login | EchoVerse">
+    <meta name="twitter:description" content="Login to EchoVerse — your gateway to India's indie community.">
+    <meta name="twitter:image" content="https://www.echoverseindia.com/EchoVerse_logo.png">
+  
+    <!-- Schema.org (Login Page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Login - EchoVerse",
+      "url": "https://www.echoverseindia.com/login.html",
+      "description": "Login to EchoVerse to connect with creators, showcase your talent, and explore India's indie community.",
+      "potentialAction": {
+        "@type": "LoginAction",
+        "target": "https://www.echoverseindia.com/login.html",
+        "name": "User Login"
+      }
+    }
+    </script>
+  
+    <!-- Styles & Fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    <!-- Performance Tweaks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  </head>
+  
+<body>
+
+  <div class="main">
+
+    <div class="navbar">
+      <div class="logo">
+        <img src="EchoVerse_logo-removebg-preview.png" alt="EchoVerse Logo" />
+      </div>
+
+      <div class="menu-icon" onclick="toggleMenu()"> <i class="fa fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join Us</a></li>
+          <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+        
+    </div>
+
+    <div class="wrapper">
+      <div class="heading">
+        <h1>LOGIN</h1>
+      </div>
+
+      <!-- ✅ Add a form tag -->
+      <form id="loginForm">
+        <div class="input-part">
+          <div class="in">
+            <input type="text" id="username" placeholder="Email" class="enter">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="in">
+            <input type="password" id="password" placeholder="Password" class="enter">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+        </div>
+        <div class="checkbox">
+          <label><input type="checkbox">Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" id="loginbtn" class="btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.querySelector(".btn").addEventListener("click", function (e) {
+      e.preventDefault();
+      alert("You are not registered with EchoVerse.");
+    });
+  </script>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navLinks');
+    menu.classList.toggle('show');
+  }
+</script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js"></script>
+
+  <!-- Your JS File -->
+  <script type="module" src="login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+.main{
+  background: linear-gradient(135deg, #e0e0e0, #f8c6d8, #f3e5f5);
+  backdrop-filter: blur(10px);
+  padding: 60px 30px;
+  margin: 50px auto;
+  text-align: center;
+  border-radius: 40px;
+  width: 70%;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .head{
+    width: 80%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #FFD1DC, #FFE5B4, #B0E0E6);
+    background-size: 400% 400%;
+    animation: auroraFlow 20s ease infinite;
+    margin: 50px auto; /* center horizontally and give top space */
+    padding: 50px 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+  @keyframes auroraFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  body{
+    background: linear-gradient(120deg, #0b0c10, #1f1f3a, #0fffc1, #ff00ff, #1f1f3a, #ffff);
+    background-size: 400% 400%;
+    animation: auroraGradient 15s ease infinite;
+  }
+  @keyframes auroraGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  
+    p {
+        font-family: 'Poppins', sans-serif;
+        color: black;
+        font-size: 0.7 rem;
+        margin-bottom: 30px;
+    }
+
+    .head h2{
+        color: #0b0c10;
+        font-size: 2.5 rem;
+        margin-bottom: 20px;
+    }
+
+    h2{
+        font-size: 2 rem;
+        margin-bottom: 20px;
+        font-family: 'Orbitron', sans-serif;
+        color: #00b3b3; /* teal/cyan */
+/* neon-like accent for aurora vibe */
+    }
+    .acceptance{
+        padding: 60px 30px;
+        margin: 10px auto;
+        text-align: center;
+        width: 70%;
+        color: white;
+    }
+    .acceptance p{
+        color: white;
+        font-size: 12px;
+    }
+    
+    

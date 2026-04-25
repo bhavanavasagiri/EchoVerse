@@ -1,0 +1,342 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, rgba(252, 70, 107, 0.6), rgba(63, 94, 251, 0.5));
+    background-size: 400% 400%;
+    animation: fadeIn 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 2s ease-in-out;
+    margin: 0;
+    padding: 0;
+  }
+  @keyframes bodyGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+.navbar {
+        width: 100%;
+        height:120px;  /* give space for large 200–250px logo */
+        display: flex;
+        align-items: flex-start; /* pushes logo UP */
+        padding-top: 0;
+    }
+    
+      
+    .logo {
+        display: flex;
+        align-items: flex-start;
+    }
+    .logo img {
+        height: 200px;
+        width: 200px;
+        object-fit: contain;
+        margin-top: -50px;
+        margin-left:30px;
+    }
+    @media (min-width: 768px) {
+        .logo img {
+            width: 250px;
+            height: 250px;
+        }
+    }
+    
+.headline {
+        height: 90px;
+        width: 330px;
+        margin-top: -60px;
+        margin-left: 10px;
+        
+    
+        background: linear-gradient(90deg, #cba4c3, #fcbeb5, #fcf6b6, #bde0e2, #43babb);
+        background-size: 400% 400%;
+        animation: movingGradient 3s ease infinite;
+    
+        display: flex;
+        align-items: center;
+        padding-left: 25px; /* space for text */
+
+        border: 2px solid rgba(255,255,255,0.4);
+        box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        backdrop-filter: blur(4px);
+        border-radius: 45px;
+    }
+    @media (min-width: 768px) {
+        .headline {
+            width: 96%;
+        }
+    }
+    
+    @keyframes movingGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    .headline-text {
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        font-size: 35px;
+        font-weight: 800;
+        color: white;
+    }
+
+.circle-container {
+        width: 360px;   /* increased because cards are bigger */
+        height: 360px;
+        position: relative;
+        margin: 20px auto;
+        margin-top: 40px;
+    }
+    
+    .circle {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        animation: rotate 10s linear infinite;
+        transform-origin: center;
+    }
+    
+    .c-card {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border: 2px solid rgba(255,255,255,0.4);
+        box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        backdrop-filter: blur(4px);
+        border-radius: 12px;
+        position: absolute;
+        overflow: hidden;        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .c-card:hover{
+        border: 4px solid rgba(255,255,255,0.4);
+    }
+    
+    /* Image behind the text */
+    .c-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0.75; /* dim for better text visibility */
+    }
+    
+    /* Text on top */
+    .c-text {
+        position: relative;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 0 6px rgba(0,0,0,0.5);
+    }
+    .c-text a{
+        text-decoration: none;
+        display: block;
+        width: fit-content;
+        height: fit-content;
+        color:white;
+    }
+    
+    
+    /* New card positions for 120px size */
+    .c-card:nth-child(1) { top: 0; left: 120px; }
+    .c-card:nth-child(2) { top: 120px; right: 0; }
+    .c-card:nth-child(3) { bottom: 0; left: 120px; }
+    .c-card:nth-child(4) { top: 120px; left: 0; }
+    
+    @keyframes rotate {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    
+.cards{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 55px;
+        margin-top: 55px;
+        padding: 0 20px;
+    }
+    
+    /* Card container */
+    .card {
+        width: 90%;
+        height: 200px;
+        perspective: 1000px;
+        cursor: pointer;
+        margin-left: -5px;
+    }
+    
+    /* Inner element */
+    .card .card-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.7s ease;
+    }
+    
+    /* Flip trigger */
+    .card.clicked .card-inner {
+        transform: rotateY(180deg);
+    }
+    
+    /* Front & Back */
+    .card-front, .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+    
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    
+        font-size: 20px;
+        padding: 20px;
+        border-radius: 20px;
+    
+        background-image: url('bgcard.jpeg');
+        background-size: cover;
+        opacity: 0.75;
+        color: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    
+    /* Back side flipping */
+    .card-back {
+        transform: rotateY(180deg);
+    }
+    
+
+.comp {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 80px;
+        margin-bottom: 100px;
+        padding: 25px;
+    }
+    .comp-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* or flex-start, your choice */
+        gap: 20px; 
+    }
+    
+    
+    .comp-box {
+        width: 70%;
+        max-width: 1100px;   /* larger on desktop */
+        border: 2px solid rgba(255,255,255,0.4);
+        border-radius: 40px;
+        font-family: 'Times New Roman', Times, serif;
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        color: white;
+        padding: 80px 60px;   /* more breathing space */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    @media (min-width: 768px) {
+        .comp-box {
+            width: 80%;
+            max-width:900px;
+        }
+    }
+    #slogan{
+        margin-top: -30px;
+        color: mintcream;
+        font-size:medium;
+    }
+    .box-comp{
+        font-size:2,5em;
+    }
+.form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+      }
+      
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 70%;
+        max-width:400px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+      @media (min-width: 768px) {
+        .form-group input {
+            width: 85%;
+            max-width: 500px;
+        }
+    }
+    
+      .form-group input::placeholder,
+      textarea::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      
+      .form-group textarea {
+        resize: none;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(to right, #FC466B, #3F5EFB);
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+      
+      .submit-btn:hover {
+        background: linear-gradient(to right, #3F5EFB, #FC466B);
+      }
+      
+      @media (min-width: 768px) {
+        #cursor-glow {
+            position: fixed;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+      circle,
+      rgba(255,255,255,1) 0%,
+      rgba(255,128,223,0.9) 35%,
+      rgba(120,90,255,0.8) 55%,
+      transparent 85%
+  );
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  z-index: 999999; 
+        }
+    }
+    
